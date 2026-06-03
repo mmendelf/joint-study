@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שאלות חברותא - כיתה ז'</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue:       #2563eb;
+            --blue-light: #60a5fa;
+            --blue-dark:  #1e40af;
+            --green:      #059669;
+            --green-light:#34d399;
+            --amber:      #f59e0b;
+            --amber-light:#fcd34d;
+            --purple:     #7c3aed;
+            --purple-light:#a78bfa;
+            --red:        #dc2626;
+            --sky:        #0ea5e9;
+            --bg:         #f0f7ff;
+            --card:       #ffffff;
+            --text:       #1e293b;
+            --text-muted: #64748b;
+            --border:     #e2e8f0;
+            --radius:     18px;
+            --shadow:     0 8px 32px rgba(37,99,235,.13);
+            --shadow-lg:  0 16px 48px rgba(37,99,235,.18);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Heebo', 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px 16px 48px;
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(96,165,250,.18) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(167,139,250,.15) 0%, transparent 45%),
+                radial-gradient(circle at 55% 50%, rgba(52,211,153,.10) 0%, transparent 50%);
+        }
+
+        body::before {
+            content: "✦ ✧ ★ ✦ ✧ ✦ ★ ✧ ✦ ✧ ★ ✦ ✧";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            font-size: 22px; color: rgba(96,165,250,.12);
+            display: flex; align-items: flex-start;
+            letter-spacing: 80px; word-spacing: 60px;
+            pointer-events: none; z-index: 0;
+            animation: floatBg 20s linear infinite;
+        }
+
+        @keyframes floatBg {
+            0%   { transform: translateY(0)   rotate(0deg); }
+            100% { transform: translateY(-60px) rotate(5deg); }
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            position: relative; z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+            padding: 36px 24px 30px;
+            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, var(--sky) 100%);
+            color: white;
+            border-radius: 28px;
+            box-shadow: var(--shadow-lg), 0 0 0 4px rgba(96,165,250,.25);
+            position: relative;
+            overflow: hidden;
+            animation: headerPop .7s cubic-bezier(.34,1.56,.64,1) both;
+        }
+
+        @keyframes headerPop {
+            from { opacity: 0; transform: translateY(-30px) scale(.95); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        header::before {
+            content: "";
+            position: absolute; inset: 0;
+            background: 
+                radial-gradient(circle at 20% 40%, rgba(255,255,255,.12) 0%, transparent 55%),
+                radial-gradient(circle at 80% 60%, rgba(255,255,255,.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        header::after {
+            content: "📖";
+            position: absolute; right: 24px; top: 20px;
+            font-size: 52px;
+            opacity: .25;
+            animation: bobble 3s ease-in-out infinite;
+        }
+
+        @keyframes bobble {
+            0%,100% { transform: translateY(0) rotate(-5deg); }
+            50%      { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.2);
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 999px;
+            padding: 4px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900;
+            text-shadow: 0 3px 12px rgba(0,0,0,.25);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        p.subtitle {
+            margin-top: 8px;
+            opacity: .9;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--border);
+            margin-bottom: 24px;
+            animation: cardIn .5s ease both;
+            position: relative;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        .lobby-header { text-align: center; margin-bottom: 28px; }
+        .lobby-header h2 { font-size: 26px; font-weight: 900; color: var(--blue-dark); margin-bottom: 8px; }
+        .lobby-header p { color: var(--text-muted); font-size: 16px; }
+
+        .lobby-options { display: flex; gap: 20px; margin-top: 28px; }
+        .lobby-box {
+            flex: 1; padding: 28px 22px; border-radius: 16px; border: 2.5px solid var(--border);
+            text-align: center; background: linear-gradient(160deg, #f8fbff 0%, #eef5ff 100%);
+            transition: all .3s cubic-bezier(.34,1.56,.64,1); position: relative; overflow: hidden;
+        }
+        .lobby-box:hover { border-color: var(--blue-light); transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 32px rgba(37,99,235,.15); }
+        .lobby-box::before {
+            content: ""; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px;
+            border-radius: 50%; background: radial-gradient(circle, rgba(96,165,250,.12), transparent 70%); pointer-events: none;
+        }
+        .lobby-box h3 { margin-top: 0; color: var(--blue-dark); font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+        .lobby-box p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; min-height: 40px; line-height: 1.5; }
+
+        .form-group { margin-bottom: 20px; text-align: right; }
+        label { display: block; margin-bottom: 10px; font-weight: 700; font-size: 17px; color: var(--blue-dark); }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%; padding: 14px 16px; border: 2.5px solid var(--border); border-radius: 12px;
+            font-size: 17px; background: #f8fbff; transition: all .25s ease; font-family: inherit; color: var(--text);
+        }
+        input:focus, textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 4px rgba(37,99,235,.12); background: #fff; transform: scale(1.005); }
+        textarea { height: 120px; resize: vertical; line-height: 1.6; }
+
+        button {
+            position: relative; overflow: hidden; background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white; border: none; padding: 16px 24px; font-size: 19px; border-radius: 12px; cursor: pointer;
+            transition: all .25s cubic-bezier(.34,1.56,.64,1); font-weight: 800; display: block; width: 100%;
+            box-shadow: 0 6px 20px rgba(5,150,105,.3); font-family: inherit;
+        }
+        button::after {
+            content: ""; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+            background: rgba(255,255,255,.3); border-radius: 50%; transform: translate(-50%,-50%);
+            transition: width .4s ease, height .4s ease, opacity .4s ease; opacity: 0;
+        }
+        button:active::after { width: 200px; height: 200px; opacity: 1; }
+        button:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 28px rgba(5,150,105,.4); }
+        button:active:not(:disabled) { transform: scale(.97); }
+        button:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; box-shadow: none; color: #94a3b8; }
+        button.btn-blue { background: linear-gradient(135deg, var(--blue), var(--blue-light)); box-shadow: 0 6px 20px rgba(37,99,235,.3); }
+        button.btn-blue:hover:not(:disabled) { box-shadow: 0 10px 28px rgba(37,99,235,.45); }
+        button.btn-update { background: linear-gradient(135deg, var(--amber), var(--amber-light)); box-shadow: 0 6px 20px rgba(245,158,11,.3); color: #1e293b; margin-top: 28px; }
+        button.btn-update:hover:not(:disabled) { box-shadow: 0 10px 28px rgba(245,158,11,.45); }
+        button.btn-exit { background: linear-gradient(135deg, var(--red), #f87171); box-shadow: 0 4px 12px rgba(220,38,38,.25); width: auto; padding: 10px 20px; font-size: 15px; }
+
+        .room-info-banner {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe); border: 2px solid #bae6fd; border-radius: 16px;
+            padding: 18px 22px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 16px; box-shadow: 0 4px 16px rgba(14,165,233,.12); animation: slideDown .5s ease both;
+        }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+        .room-code-display {
+            font-size: 26px; font-weight: 900; color: #0369a1; letter-spacing: 4px; background: #fff;
+            padding: 8px 18px; border-radius: 10px; border: 2px dashed #7dd3fc; text-shadow: 0 1px 3px rgba(0,0,0,.08);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(14,165,233,.3); } 50% { box-shadow: 0 0 0 8px rgba(14,165,233,.0); } }
+
+        .topic-header {
+            background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: white; padding: 14px 22px;
+            border-radius: 14px; margin: 36px 0 20px 0; font-size: 21px; font-weight: 800;
+            box-shadow: 0 6px 20px rgba(37,99,235,.25); border-right: 6px solid var(--amber); display: flex; align-items: center;
+            gap: 10px; animation: topicPop .4s cubic-bezier(.34,1.56,.64,1) both;
+        }
+        @keyframes topicPop { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+        .topic-header::before { content: "📚"; font-size: 22px; }
+        .topic-header:first-child { margin-top: 0; }
+
+        .question-box {
+            background: #fff; border-right: 5px solid var(--blue-light); padding: 22px 26px; margin-bottom: 24px;
+            border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,.06); border: 1.5px solid var(--border);
+            transition: all .25s ease; animation: qIn .4s ease both;
+        }
+        @keyframes qIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .question-box:hover { box-shadow: 0 8px 24px rgba(37,99,235,.1); border-color: var(--blue-light); transform: translateY(-1px); }
+        .question-text { font-size: 20px; font-weight: 800; margin-bottom: 14px; color: var(--blue-dark); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+        .q-num {
+            display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--blue), var(--sky)); color: white; border-radius: 8px;
+            font-size: 14px; font-weight: 900; flex-shrink: 0; margin-top: 2px; box-shadow: 0 2px 6px rgba(37,99,235,.3);
+        }
+
+        #loader {
+            text-align: center; font-weight: 700; font-size: 20px; color: var(--blue); margin: 30px 0; padding: 28px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 14px; border: 2px dashed #bfdbfe;
+            animation: loaderPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes loaderPulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+
+        #globalStatus { text-align: center; font-weight: 700; font-size: 19px; margin-top: 20px; padding: 18px; border-radius: 14px; display: none; }
+        .email-status { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.1); font-size: 17px; }
+        .users-chip { background: #fff; padding: 10px 18px; border-radius: 12px; border: 1.5px solid #bae6fd; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+        .users-chip strong { color: #0369a1; }
+        #submitAllBtn { position: relative; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f0f7ff; }
+        ::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--blue-light); }
+
+        @media (max-width: 700px) {
+            .card { padding: 22px 16px; }
+            .lobby-options { flex-direction: column; }
+            .room-info-banner { flex-direction: column; align-items: stretch; text-align: center; }
+            h1 { font-size: 26px; }
+        }
+
+        /* עיצוב התיבה המאוחדת */
+        .unified-box {
+            border: 2.5px solid var(--border);
+            border-radius: 12px;
+            background: #f8fbff;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all .25s ease;
+            cursor: text;
+        }
+        .unified-box:focus-within {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+            background: #fff;
+        }
+        .partner-text-block {
+            background: #eef2ff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border-right: 4px solid var(--purple-light);
+            display: none;
+        }
+        .author-name {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .partner-text-block .author-name { color: var(--purple); }
+        .partner-text-block .read-only-text { font-size: 17px; white-space: pre-wrap; color: var(--text); }
+
+        .my-input-block .author-name { color: var(--green); }
+        .my-input-block textarea {
+            width: 100%; height: 80px; resize: none; border: none; background: transparent;
+            padding: 0; margin-top: 4px; font-size: 17px; outline: none; box-shadow: none;
+            font-family: inherit; color: var(--text); line-height: 1.6;
+        }
+        .my-input-block textarea:focus { transform: none; box-shadow: none; background: transparent; }
+    </style>
+</head>
+<body>
+
+<iframe name="hiddenFrame" id="hiddenFrame" style="display:none;"></iframe>
+
+<div class="container">
+    <header>
+        <div class="header-badge">בס"ד</div>
+        <h1>✨ שאלות חזרה לחברותא ✨</h1>
+        <p class="subtitle">כיתה ז' – אור מנחם</p>
+    </header>
+
+    <form class="card" id="lobbyScreen" target="hiddenFrame" action="about:blank" method="POST">
+        <div class="lobby-header">
+            <h2>🤝 ברוכים הבאים ללמידה בחברותא!</h2>
+            <p>הזינו את שמכם ובחרו האם ליצור חדר חדש או להצטרף לחדר קיים.</p>
+        </div>
+
+        <div class="form-group" style="max-width: 420px; margin: 0 auto 32px;">
+            <label for="studentNameLobby">👤 השם שלי (חובה):</label>
+            <input type="text" id="studentNameLobby" name="student_name" autocomplete="name" placeholder="הקלידו את השם שלכם כאן..." required>
+        </div>
+
+        <div class="lobby-options">
+            <div class="lobby-box">
+                <h3>🏠 יצירת חדר חדש</h3>
+                <p>פתחו חדר, קבלו קוד ושלחו לחברים כדי שיוכלו להצטרף אליכם.</p>
+                <button type="submit" id="btnCreateRoom" class="btn-blue" disabled>➕ צור חדר חדש</button>
+            </div>
+
+            <div class="lobby-box">
+                <h3>🚀 הצטרפות לחדר קיים</h3>
+                <p>קיבלתם קוד מהשותפים? הזינו אותו כאן.</p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <input type="text" id="roomCodeInputLobby" name="room_code" autocomplete="off" placeholder="לדוגמה: A7X9K" style="text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; font-size:20px;">
+                    <button type="submit" id="btnJoinRoom" disabled>✅ הצטרף לחדר</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div id="studyScreen" style="display:none;">
+        <div class="room-info-banner">
+            <div>
+                <span style="color:#0369a1; font-weight:800; font-size:17px;">🔑 קוד החדר שלכם: </span>
+                <span class="room-code-display" id="displayRoomCode"></span>
+                <div style="font-size:13px; color:#0284c7; margin-top:6px;">(שלחו את הקוד לשותפים כדי שיתחברו)</div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                <div class="users-chip">
+                    <strong>👥 מחוברים כעת:</strong><br>
+                    <span id="usersList" style="color:#059669; font-weight:800; font-size:17px;">רק אתה... מחכה לשותפים ⏳</span>
+                </div>
+                <button type="button" id="btnExitRoom" class="btn-exit">🚪 יציאה</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div id="loader" class="loader">⏳ טוען את השאלות... אנא המתינו!</div>
+
+            <form id="studyForm" target="hiddenFrame" action="about:blank" method="POST">
+                <div id="questionsContainer"></div>
+
+                <div id="submitArea" style="margin-top:32px; display:none;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="studentEmail">📧 כתובת מייל לקבלת עותק (רשות):</label>
+                        <input type="email" id="studentEmail" name="student_email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left;">
+                    </div>
+                    <button type="submit" id="submitAllBtn" style="margin-top:22px;">🎉 שלח את התשובות למורה!</button>
+                </div>
+            </form>
+
+            <div id="globalStatus"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+    import { getDatabase, ref, onValue, set, remove, onDisconnect, push, get } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBVWWNVMysC7_lkmUzb8ycsN1iON7T8gXI",
+        authDomain: "limud-e8dfe.firebaseapp.com",
+        databaseURL: "https://limud-e8dfe-default-rtdb.firebaseio.com/",
+        projectId: "limud-e8dfe",
+        storageBucket: "limud-e8dfe.firebasestorage.app",
+        messagingSenderId: "867875480154",
+        appId: "1:867875480154:web:0933c2f66dde582ab3ee63"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbpuAQYksFkkcGNPrExyh8JBA9lDZp7I-TmAPlt8EbQD90gardCm9_NmPx2tds4ybu2w/exec";
+
+    let loadedQuestions = [];
+    let allQuestionsData = {};
+    let currentActiveTopics = ["הכל"];
+    
+    let typingTimers = {};
+    let activeSyncUnsubscribes = [];
+    let hasSubmitted = false;
+    let partnerHasSubmitted = false;
+    let isEditedAfterPartnerSubmit = false;
+    let partnerSubmittedAnswers = {};
+    let isSyncActive = false;
+
+    const UI = {
+        studentNameLobby: document.getElementById('studentNameLobby'),
+        roomCodeInputLobby: document.getElementById('roomCodeInputLobby'),
+        btnCreateRoom: document.getElementById('btnCreateRoom'),
+        btnJoinRoom: document.getElementById('btnJoinRoom'),
+        btnExitRoom: document.getElementById('btnExitRoom'),
+        lobbyScreen: document.getElementById('lobbyScreen'),
+        studyScreen: document.getElementById('studyScreen'),
+        submitArea: document.getElementById('submitArea')
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedName = localStorage.getItem('saved_student_name');
+        if (savedName) UI.studentNameLobby.value = savedName;
+
+        UI.studentNameLobby.addEventListener('input', updateLobbyButtons);
+        UI.roomCodeInputLobby.addEventListener('input', updateLobbyButtons);
+
+        UI.btnCreateRoom.addEventListener('click', () => { window.lobbyAction = 'create'; });
+        UI.btnJoinRoom.addEventListener('click', () => { window.lobbyAction = 'join'; });
+
+        UI.lobbyScreen.addEventListener('submit', async (event) => {
+            event.preventDefault(); 
+            
+            const myName = UI.studentNameLobby.value.trim();
+            if (myName) localStorage.setItem('saved_student_name', myName);
+            
+            if (window.lobbyAction === 'create') {
+                const roomCode = generateRandomCode();
+                startRoomSession(myName, roomCode);
+            } else {
+                const roomCode = UI.roomCodeInputLobby.value.trim().toUpperCase();
+                if (roomCode.length < 3) {
+                    alert("יש להזין קוד חדר תקין (לפחות 3 תווים).");
+                    return;
+                }
+
+                const originalBtnText = UI.btnJoinRoom.innerText;
+                UI.btnJoinRoom.innerText = "⏳ בודק...";
+                UI.btnJoinRoom.disabled = true;
+
+                try {
+                    const roomRef = ref(database, `rooms/${roomCode}`);
+                    const snapshot = await get(roomRef);
+                    
+                    if (!snapshot.exists()) {
+                        alert("❌ החדר הזה לא קיים! עליך לבקש את הקוד המדויק ממי שפתח את החדר, או ללחוץ על 'צור חדר חדש'.");
+                        UI.btnJoinRoom.innerText = originalBtnText;
+                        UI.btnJoinRoom.disabled = false;
+                        return;
+                    }
+                    
+                    // הוסרה ההגבלה למקסימום 2 משתתפים - עכשיו כולם יכולים להיכנס לאותו החדר
+                    startRoomSession(myName, roomCode);
+                } catch (error) {
+                    console.error("שגיאה בגישה לחדר:", error);
+                    alert("אירעה שגיאה בבדיקת החדר, אנא נסו שוב.");
+                    UI.btnJoinRoom.innerText = originalBtnText;
+                    UI.btnJoinRoom.disabled = false;
+                }
+            }
+        });
+
+        UI.btnExitRoom.addEventListener('click', () => {
+            if (confirm("האם אתם בטוחים שברצונכם לצאת מהחדר? (התשובות שכבר הקלדתם יישארו בחדר)")) {
+                const roomCode = document.getElementById('displayRoomCode').innerText;
+                const myName = UI.studentNameLobby.value.trim();
+                const myUserRef = ref(database, `rooms/${roomCode}/users/${myName}`);
+                remove(myUserRef).then(() => {
+                    sessionStorage.removeItem('chavrusa_name');
+                    sessionStorage.removeItem('chavrusa_room');
+                    window.location.reload();
+                }).catch(() => {
+                    sessionStorage.removeItem('chavrusa_name');
+                    sessionStorage.removeItem('chavrusa_room');
+                    window.location.reload();
+                });
+            }
+        });
+
+        document.getElementById('studyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            setTimeout(() => { checkAndSubmitAll(); }, 50);
+        });
+
+        const savedSessionName = sessionStorage.getItem('chavrusa_name');
+        const savedSessionRoom = sessionStorage.getItem('chavrusa_room');
+        if (savedSessionName && savedSessionRoom) {
+            UI.studentNameLobby.value = savedSessionName;
+            startRoomSession(savedSessionName, savedSessionRoom);
+        }
+
+        updateLobbyButtons();
+        fetchQuestions();
+    });
+
+    function updateLobbyButtons() {
+        const name = UI.studentNameLobby.value.trim();
+        const code = UI.roomCodeInputLobby.value.trim();
+        UI.btnCreateRoom.disabled = !name;
+        UI.btnJoinRoom.disabled = !name || code.length < 3;
+    }
+
+    function generateRandomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        return Array.from({length: 5}, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+    }
+
+    function startRoomSession(myName, roomCode) {
+        sessionStorage.setItem('chavrusa_name', myName);
+        sessionStorage.setItem('chavrusa_room', roomCode);
+        UI.lobbyScreen.style.display = 'none';
+        UI.studyScreen.style.display = 'block';
+        document.getElementById('displayRoomCode').innerText = roomCode;
+        
+        if (loadedQuestions.length > 0) {
+            setupFirebaseSync(myName, roomCode);
+        }
+    }
+
+    function fetchQuestions() {
+        const questionsRef = ref(database, 'questions');
+        const activeTopicsRef = ref(database, 'settings/activeTopics');
+
+        onValue(activeTopicsRef, (snapshot) => {
+            const val = snapshot.val();
+            if (val) {
+                currentActiveTopics = Array.isArray(val) ? val : [val];
+            } else {
+                currentActiveTopics = ["הכל"];
+            }
+            processAndRenderQuestions();
+        });
+
+        onValue(questionsRef, (snapshot) => {
+            allQuestionsData = snapshot.val() || {};
+            processAndRenderQuestions();
+        });
+    }
+
+    function processAndRenderQuestions() {
+        loadedQuestions = [];
+        let indexCounter = 0;
+        
+        for (let key in allQuestionsData) {
+            const qObj = allQuestionsData[key];
+            const topic = qObj.נושא || 'כללי';
+            
+            if (currentActiveTopics.includes("הכל") || currentActiveTopics.includes(topic)) {
+                loadedQuestions.push({ id: key, שאלה: qObj.שאלה, נושא: topic, displayIndex: indexCounter });
+                indexCounter++;
+            }
+        }
+
+        if (loadedQuestions.length > 0) {
+            renderQuestions();
+            const savedSessionName = sessionStorage.getItem('chavrusa_name');
+            const savedSessionRoom = sessionStorage.getItem('chavrusa_room');
+            if (savedSessionName && savedSessionRoom) {
+                setupFirebaseSync(savedSessionName, savedSessionRoom);
+            }
+        } else {
+            document.getElementById('questionsContainer').innerHTML = `<p style='text-align:center;color:#777;font-size:18px;font-weight:bold;margin:40px 0;'>לא נבחרו שאלות להצגה כרגע.</p>`;
+            document.getElementById('submitArea').style.display = 'none';
+            document.getElementById('loader').style.display = 'none';
+        }
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = "";
+
+        const grouped = {};
+        loadedQuestions.forEach((qObj) => {
+            if (!grouped[qObj.נושא]) grouped[qObj.נושא] = [];
+            grouped[qObj.נושא].push(qObj);
+        });
+
+        for (const topic in grouped) {
+            const topicHeader = document.createElement('div');
+            topicHeader.className = 'topic-header';
+            topicHeader.textContent = `נושא: ${topic}`;
+            container.appendChild(topicHeader);
+
+            grouped[topic].forEach(q => {
+                const qBox = document.createElement('div');
+                qBox.className = 'question-box';
+                qBox.style.animationDelay = `${q.displayIndex * 0.06}s`;
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+
+                const numBadge = document.createElement('span');
+                numBadge.className = 'q-num';
+                numBadge.textContent = q.displayIndex + 1;
+
+                const qTextSpan = document.createElement('span');
+                qTextSpan.textContent = q.שאלה;
+
+                qText.appendChild(numBadge);
+                qText.appendChild(qTextSpan);
+
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                formGroup.style.marginBottom = '0';
+
+                const unifiedBox = document.createElement('div');
+                unifiedBox.className = 'unified-box';
+                unifiedBox.onclick = () => document.getElementById(`ans_${q.id}`).focus();
+
+                const partnerBlock = document.createElement('div');
+                partnerBlock.className = 'partner-text-block';
+                partnerBlock.id = `partner_block_${q.id}`;
+                partnerBlock.innerHTML = `<span class="author-name" id="partner_name_${q.id}">שותף:</span><div class="read-only-text" id="partner_text_${q.id}"></div>`;
+
+                const myBlock = document.createElement('div');
+                myBlock.className = 'my-input-block';
+                myBlock.innerHTML = `<span class="author-name">אני (${UI.studentNameLobby.value.trim()}):</span>`;
+                
+                const textarea = document.createElement('textarea');
+                textarea.id = `ans_${q.id}`;
+                textarea.name = `answer_${q.id}`;
+                textarea.placeholder = "התחל להקליד כאן...";
+                myBlock.appendChild(textarea);
+
+                unifiedBox.appendChild(partnerBlock);
+                unifiedBox.appendChild(myBlock);
+                formGroup.appendChild(unifiedBox);
+
+                qBox.appendChild(qText);
+                qBox.appendChild(formGroup);
+                container.appendChild(qBox);
+            });
+        }
+
+        UI.submitArea.style.display = 'block';
+        document.getElementById('loader').style.display = 'none';
+    }
+
+    function setupFirebaseSync(myName, roomCode) {
+        activeSyncUnsubscribes.forEach(unsub => unsub());
+        activeSyncUnsubscribes = [];
+
+        loadedQuestions.forEach((qObj) => {
+            const qId = qObj.id;
+            const textarea = document.getElementById(`ans_${qId}`);
+            const partnerBlock = document.getElementById(`partner_block_${qId}`);
+            const partnerTextDiv = document.getElementById(`partner_text_${qId}`);
+            const partnerNameSpan = document.getElementById(`partner_name_${qId}`);
+            
+            if (!textarea) return;
+            
+            const myDbRef = ref(database, `rooms/${roomCode}/ans_${qId}/${myName}`);
+            const allAnsRef = ref(database, `rooms/${roomCode}/ans_${qId}`);
+
+            const unsub = onValue(allAnsRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    let otherUsersTexts = [];
+                    
+                    for (let user in data) {
+                        if (user !== myName && data[user].trim() !== "") {
+                            otherUsersTexts.push({name: user, text: data[user].trim()});
+                        }
+                    }
+
+                    if (otherUsersTexts.length === 1) {
+                        partnerBlock.style.display = 'block';
+                        partnerNameSpan.innerText = `${otherUsersTexts[0].name}:`;
+                        partnerTextDiv.innerText = otherUsersTexts[0].text;
+                    } else if (otherUsersTexts.length > 1) {
+                        partnerBlock.style.display = 'block';
+                        partnerNameSpan.innerText = `שותפים:`;
+                        partnerTextDiv.innerText = otherUsersTexts.map(u => `${u.name}: ${u.text}`).join('\n\n---\n\n');
+                    } else {
+                        partnerBlock.style.display = 'none';
+                    }
+                } else {
+                    partnerBlock.style.display = 'none';
+                }
+            });
+            activeSyncUnsubscribes.push(unsub);
+
+            textarea.addEventListener('input', function() {
+                if (partnerHasSubmitted) {
+                    let hasRealChanges = false;
+                    loadedQuestions.forEach((q) => {
+                        if (document.getElementById(`ans_${q.id}`).value !== (partnerSubmittedAnswers[q.id] || "")) hasRealChanges = true;
+                    });
+                    isEditedAfterPartnerSubmit = hasRealChanges;
+                    const btn = document.getElementById('submitAllBtn');
+                    if (hasRealChanges) {
+                        btn.innerText = "📤 שלח עדכון תשובות למורה";
+                        btn.className = "btn-update";
+                    } else {
+                        btn.innerText = "🎉 שלח את התשובות למורה!";
+                        btn.className = "";
+                    }
+                }
+                clearTimeout(typingTimers[qId]);
+                typingTimers[qId] = setTimeout(() => set(myDbRef, this.value), 400);
+            });
+        });
+
+        if (!isSyncActive) {
+            isSyncActive = true;
+            
+            const myUserRef = ref(database, `rooms/${roomCode}/users/${myName}`);
+            set(myUserRef, true);
+            onDisconnect(myUserRef).remove();
+
+            const roomUsersRef = ref(database, `rooms/${roomCode}/users`);
+            onValue(roomUsersRef, (snapshot) => {
+                const usersData = snapshot.val();
+                const usersListSpan = document.getElementById('usersList');
+                if (usersData) {
+                    const names = Object.keys(usersData);
+                    if (names.length === 1) {
+                        usersListSpan.innerText = "רק אתה... מחכה לשותפים ⏳";
+                        usersListSpan.style.color = "#d97706";
+                    } else {
+                        usersListSpan.innerText = names.join(' ו-');
+                        usersListSpan.style.color = "#059669";
+                    }
+                }
+            });
+
+            const submittedRef = ref(database, `rooms/${roomCode}/submitted`);
+            onValue(submittedRef, (snapshot) => {
+                if (hasSubmitted) return;
+                const submittedData = snapshot.val();
+                if (submittedData) {
+                    const otherNames = Object.keys(submittedData).filter(n => n !== myName);
+                    if (otherNames.length > 0 && !partnerHasSubmitted) {
+                        partnerHasSubmitted = true;
+                        isEditedAfterPartnerSubmit = false;
+                        partnerSubmittedAnswers = {};
+                        loadedQuestions.forEach((q) => {
+                            const ta = document.getElementById(`ans_${q.id}`);
+                            if (ta) partnerSubmittedAnswers[q.id] = ta.value;
+                        });
+                        const statusDiv = document.getElementById('globalStatus');
+                        statusDiv.style.display = 'block';
+                        statusDiv.innerHTML = `✅ השותפים שלך (${otherNames.join(', ')}) כבר הגישו את התשובות למורה!<br>
+                            <span style="font-size:15px;font-weight:400;">אם הכל נראה טוב, אפשר לאשר. אם תשנה משהו בתיבות הטקסט, תוכל לשלוח עדכון למורה.</span>`;
+                        statusDiv.style.color = "#0369a1";
+                        statusDiv.style.backgroundColor = "#e0f2fe";
+                        statusDiv.style.border = "2px solid #bae6fd";
+                        const btn = document.getElementById('submitAllBtn');
+                        btn.innerText = "🎉 סיום (ושלח לי עותק למייל)";
+                        btn.className = "";
+                    }
+                }
+            });
+        }
+    }
+
+    function checkAndSubmitAll() {
+        let pairNameText = document.getElementById('usersList').innerText;
+        if (pairNameText.includes("רק אתה")) pairNameText = UI.studentNameLobby.value.trim() + " (לבד)";
+
+        const studentEmail = document.getElementById('studentEmail').value.trim();
+        const globalStatus = document.getElementById('globalStatus');
+        const submitBtn = document.getElementById('submitAllBtn');
+
+        let answeredCount = 0; 
+        let updatedCount = 0; 
+        let bulkData = [];
+        let summaryText = `בס"ד\n\nלמדתם נפלא!\nלהלן עותק של התשובות שלכם שהוגשו בהצלחה:\n\n`;
+
+        loadedQuestions.forEach((qObj) => {
+            const textarea = document.getElementById(`ans_${qObj.id}`);
+            if (!textarea) return;
+            
+            const myAnswer = textarea.value.trim();
+            const partnerBlock = document.getElementById(`partner_block_${qObj.id}`);
+            const partnerTextDiv = document.getElementById(`partner_text_${qObj.id}`);
+            const partnerNameSpan = document.getElementById(`partner_name_${qObj.id}`);
+            
+            let partnerAnswer = "";
+            let partnerName = "";
+            
+            if (partnerBlock.style.display !== 'none' && partnerTextDiv.innerText.trim() !== "") {
+                partnerAnswer = partnerTextDiv.innerText.trim();
+                partnerName = partnerNameSpan.innerText.replace(':', '').trim();
+            }
+
+            let combinedAnswer = "";
+            if (partnerAnswer !== "") {
+                if (partnerName === "שותפים") {
+                    combinedAnswer += `${partnerAnswer}\n\n`; // במקרה של כמה שותפים השמות כבר כלולים בפנים
+                } else {
+                    combinedAnswer += `${partnerName}: ${partnerAnswer}\n`;
+                }
+            }
+            if (myAnswer !== "") {
+                combinedAnswer += `אני (${UI.studentNameLobby.value.trim()}): ${myAnswer}`;
+            }
+
+            textarea.disabled = true;
+
+            let shouldSend = true;
+            if (isEditedAfterPartnerSubmit) {
+                const previousAnswer = partnerSubmittedAnswers[qObj.id] || "";
+                if (myAnswer === previousAnswer) {
+                    shouldSend = false; 
+                } else {
+                    updatedCount++; 
+                }
+            }
+
+            if (combinedAnswer.trim() !== "") {
+                answeredCount++;
+                if (shouldSend) {
+                    summaryText += `נושא: ${qObj.נושא}\nשאלה: ${qObj.שאלה}\nתשובה:\n${combinedAnswer.trim()}\n\n`;
+                    bulkData.push({
+                        חברותא: pairNameText, נושא: qObj.נושא, שאלה: qObj.שאלה, תשובה: combinedAnswer.trim(),
+                        timestamp: Date.now(), סוג_הגשה: isEditedAfterPartnerSubmit ? "עדכון" : "הגשה רגילה"
+                    });
+                }
+            }
+        });
+
+        if (!isEditedAfterPartnerSubmit && answeredCount === 0) {
+            alert("לא ניתן לשלוח דף תשובות ריק לחלוטין! אנא ענו לפחות על שאלה אחת.");
+            loadedQuestions.forEach((q) => { const ta = document.getElementById(`ans_${q.id}`); if (ta) ta.disabled = false; });
+            return;
+        }
+
+        if (!isEditedAfterPartnerSubmit && answeredCount < loadedQuestions.length) {
+            if (!confirm(`שימו לב! עניתם רק על ${answeredCount} מתוך ${loadedQuestions.length} שאלות.\nהאם אתם בטוחים שברצונכם להמשיך?`)) {
+                loadedQuestions.forEach((q) => { const ta = document.getElementById(`ans_${q.id}`); if (ta) ta.disabled = false; });
+                return;
+            }
+        }
+
+        if (isEditedAfterPartnerSubmit && updatedCount === 0) {
+            alert("לא נמצאו שינויים בתשובות. אין צורך לשלוח עדכון.");
+            loadedQuestions.forEach((q) => { const ta = document.getElementById(`ans_${q.id}`); if (ta) ta.disabled = false; });
+            return;
+        }
+
+        submitBtn.disabled = true;
+        globalStatus.style.display = 'block';
+
+        if (partnerHasSubmitted && !isEditedAfterPartnerSubmit) {
+            globalStatus.innerText = "🔒 מסיים את ההגשה...";
+            globalStatus.style.color = "#d97706";
+            globalStatus.style.backgroundColor = "#fef3c7";
+            globalStatus.style.border = "2px solid #fde68a";
+            finishSubmission(true, pairNameText, studentEmail, summaryText);
+            return;
+        }
+
+        globalStatus.innerText = isEditedAfterPartnerSubmit ? "📤 שולח את העדכון למורה, אנא המתינו..." : "🚀 שולח את התשובות למורה, אנא המתינו...";
+        globalStatus.style.color = "#d97706";
+        globalStatus.style.backgroundColor = "#fef3c7";
+        globalStatus.style.border = "2px solid #fde68a";
+
+        let promises = bulkData.map(item => set(push(ref(database, 'submissions')), item));
+        Promise.all(promises)
+            .then(() => finishSubmission(true, pairNameText, studentEmail, summaryText))
+            .catch(err => {
+                console.error("שגיאה:", err);
+                finishSubmission(false, pairNameText, studentEmail, summaryText);
+            });
+    }
+
+    function finishSubmission(isSuccess, pairName, studentEmail, summaryText) {
+        const globalStatus = document.getElementById('globalStatus');
+        const roomCode = document.getElementById('displayRoomCode').innerText;
+        const myName = UI.studentNameLobby.value.trim();
+        const submitBtn = document.getElementById('submitAllBtn');
+
+        if (isSuccess) {
+            hasSubmitted = true;
+            sessionStorage.removeItem('chavrusa_name');
+            sessionStorage.removeItem('chavrusa_room');
+            UI.btnExitRoom.style.display = 'none';
+            document.getElementById('studyForm').style.display = 'none';
+
+            if (isEditedAfterPartnerSubmit) globalStatus.innerHTML = "🎊 העדכון נשלח בהצלחה למורה! אשריכם!";
+            else if (partnerHasSubmitted) globalStatus.innerHTML = "🏆 העבודה הושלמה וננעלה! אשריכם!";
+            else globalStatus.innerHTML = "🎉 התשובות נשלחו בהצלחה למורה! אשריכם!";
+
+            globalStatus.style.color = "#047857";
+            globalStatus.style.backgroundColor = "#d1fae5";
+            globalStatus.style.border = "2px solid #a7f3d0";
+
+            if (roomCode) {
+                const mySubmitRef = ref(database, `rooms/${roomCode}/submitted/${myName}`);
+                set(mySubmitRef, true).then(() => {
+                    get(ref(database, `rooms/${roomCode}`)).then((snapshot) => {
+                        const roomData = snapshot.val();
+                        if (roomData?.users && roomData?.submitted) {
+                            if (Object.keys(roomData.submitted).length >= Object.keys(roomData.users).length) {
+                                remove(ref(database, `rooms/${roomCode}`));
+                            }
+                        }
+                    });
+                });
+            }
+
+            if (studentEmail) {
+                globalStatus.innerHTML += `<div id="emailStatusBox" class="email-status">📧 שולח עותק למייל... ⏳</div>`;
+                const emailParams = new URLSearchParams({
+                    action: 'sendEmail', email: studentEmail, subject: `עותק תשובות – ${pairName}`, body: summaryText
+                });
+                fetch(SCRIPT_URL, { method: "POST", body: emailParams })
+                    .then(res => res.json())
+                    .then(data => {
+                        const emailDiv = document.getElementById('emailStatusBox');
+                        if (data.status === 'success') {
+                            emailDiv.innerHTML = "📧 עותק נשלח בהצלחה לכתובת המייל שלכם!";
+                            emailDiv.style.color = "#065f46";
+                        } else {
+                            emailDiv.innerHTML = "📧 המערכת שמרה את התשובות, אך אירעה שגיאה בשליחת המייל.";
+                            emailDiv.style.color = "#b91c1c";
+                        }
+                    }).catch(() => {
+                        document.getElementById('emailStatusBox').innerHTML = "📧 המערכת שמרה את התשובות, אך התקשורת לשליחת המייל נכשלה.";
+                        document.getElementById('emailStatusBox').style.color = "#b91c1c";
+                    });
+            }
+        } else {
+            globalStatus.innerHTML = "❌ אירעה שגיאה בשליחת התשובות.<br>התשובות שלכם שמורות, אנא נסו שוב בעוד מספר רגעים.";
+            globalStatus.style.color = "#b91c1c";
+            globalStatus.style.backgroundColor = "#fee2e2";
+            globalStatus.style.border = "2px solid #fecaca";
+            submitBtn.disabled = false;
+            loadedQuestions.forEach((q) => { const ta = document.getElementById(`ans_${q.id}`); if (ta) ta.disabled = false; });
+        }
+    }
+</script>
+</body>
+</html>
